@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this dataset, please cite it as below and link the company's Data Hub page where you show a single company."
+title: "Carbon3 Data Hub: company-reported greenhouse gas emissions (open snapshot)"
+type: dataset
+version: "0.1"
+date-released: "2026-12-13"
+license: CC-BY-4.0
+url: "https://carbon3.net/data"
+authors:
+  - name: "Carbon3"
+    website: "https://carbon3.net"
