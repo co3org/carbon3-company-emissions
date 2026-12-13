@@ -8,11 +8,11 @@ One row per company and reporting year (company_slug + year is unique). Encoding
 | company_name | string | | Company name as held in the Data Hub, often with a stock ticker in brackets. | none |
 | sector | string | | Data Hub sector label for the company (53 distinct values in this snapshot). Carbon3 label, not an official classification. | none |
 | year | integer | calendar or fiscal year | Reporting year of the figures, as labelled in the Data Hub. | none |
-| scope1_tco2e | decimal | tCO2e | Direct (Scope 1) emissions as reported by the company. | 204 rows (4.3%) |
-| scope2_tco2e | decimal | tCO2e | Purchased energy (Scope 2) emissions as reported. See scope2_method. | 328 rows (7.0%) |
-| scope3_tco2e | decimal | tCO2e | Value chain (Scope 3) emissions as reported, total across the categories the company counted. | 1,401 rows (29.7%) |
-| scope2_method | string | | location, market or unknown, when the Data Hub recorded it. | 2,618 rows (55.5%) |
-| reporting_boundary | string | | company_wide when the Data Hub recorded a company-wide boundary. Only that value occurs in this snapshot. | 2,596 rows (55.0%) |
+| scope1_tco2e | decimal | tCO2e | Direct (Scope 1) emissions as reported by the company. | 206 rows (4.4%) |
+| scope2_tco2e | decimal | tCO2e | Purchased energy (Scope 2) emissions as reported. See scope2_method. | 330 rows (7.0%) |
+| scope3_tco2e | decimal | tCO2e | Value chain (Scope 3) emissions as reported, total across the categories the company counted. | 1,397 rows (29.6%) |
+| scope2_method | string | | location, market or unknown, when the Data Hub recorded it. | 2,616 rows (55.5%) |
+| reporting_boundary | string | | company_wide when the Data Hub recorded a company-wide boundary. Only that value occurs in this snapshot. | 2,594 rows (55.0%) |
 | source_url | string (URL) | | The published report or filing the figures were read from. | none |
 | data_hub_url | string (URL) | | The company's page on the Carbon3 Data Hub. Built from company_slug. | none |
 | record_updated_at | timestamp (UTC, ISO 8601) | | When the Data Hub last changed the row. | none |
@@ -32,4 +32,4 @@ One row per company and reporting year (company_slug + year is unique). Encoding
 
 ## Build checks run on this snapshot
 
-Rows excluded before release: 2 (no source link) and 1 (source on cdp.net, not redistributable, see NOTICE.md). A further 4 company-year rows with known unit errors (Acer 2023, JD Sports Fashion 2025, Kyocera 2024 and NTT 2024) were held back pending correction. 3 duplicate company-year rows were collapsed, keeping the most recently updated one. No negative values. No years outside 2015 to 2026. Full report: qa/qa_report.txt in the preparation folder.
+Rows excluded before release: 2 (no source link) and 1 (source on cdp.net, not redistributable, see NOTICE.md). A further 7 company-year rows with known errors (ICBC 2024, China Merchants Bank 2024, Sunwoda 2023 and 2024, BenQ 2023, Ono Pharmaceutical FY2024 and MTU Aero Engines 2023) are held back pending correction. 3 duplicate company-year rows were collapsed, keeping the most recently updated one. No negative values. No years outside 2015 to 2026. Full report: qa/qa_report.txt in the preparation folder.
